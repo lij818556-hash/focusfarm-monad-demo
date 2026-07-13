@@ -1,0 +1,153 @@
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 1280px;
+  min-height: 720px;
+  overflow: hidden;
+  background: #b9d3d0;
+}
+
+.desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, transparent 0 127px, rgba(255,255,255,0.15) 128px 129px),
+    linear-gradient(0deg, transparent 0 127px, rgba(71,105,103,0.09) 128px 129px);
+  background-size: 128px 128px;
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 34px;
+  left: 26px;
+  display: grid;
+  gap: 22px;
+  color: #29403f;
+  font-size: 13px;
+  text-align: center;
+}
+
+.desktop-icons span { width: 72px; }
+.desktop-icons i { display: block; width: 38px; height: 34px; margin: 0 auto 5px; }
+.icon-folder { background: #e3bb62; border: 3px solid #715b37; border-top-width: 8px; }
+.icon-doc { background: #f5f6f2; border: 3px solid #47746e; box-shadow: inset 0 -8px #72a5a0; }
+
+.office-window {
+  position: absolute;
+  left: 9%;
+  right: 7%;
+  top: 3%;
+  bottom: 15%;
+  overflow: hidden;
+  background: #eef1ef;
+  border: 1px solid #78908d;
+  box-shadow: 0 16px 42px rgba(43, 68, 66, 0.23);
+}
+
+.office-titlebar {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  color: #2f3938;
+  background: #fbfcfb;
+  border-bottom: 1px solid #d9dfdc;
+  font-size: 13px;
+}
+
+.office-app-mark { width: 22px; height: 22px; background: #2c806e; border: 4px solid #d9eee9; }
+.window-actions { margin-left: auto; height: 42px; display: flex; }
+.window-actions i { width: 46px; border-left: 1px solid #e3e7e5; }
+.window-actions i:last-child { background: #e46b64; }
+
+.office-ribbon {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 26px;
+  color: #505c59;
+  background: #ffffff;
+  border-bottom: 1px solid #d9dfdc;
+  font-size: 13px;
+}
+
+.office-ribbon .active { color: #246f61; font-weight: 700; border-bottom: 3px solid #2c806e; line-height: 45px; }
+
+.office-body { display: grid; grid-template-columns: 224px 1fr; height: calc(100% - 90px); }
+.office-outline { padding: 26px 22px; background: #f7f8f7; border-right: 1px solid #d9dfdc; color: #52605d; }
+.office-outline strong { display: block; margin-bottom: 18px; color: #2f3938; }
+.office-outline span { display: block; padding: 9px 0; font-size: 13px; }
+.office-outline span:nth-child(3) { color: #246f61; font-weight: 700; }
+
+.document-page {
+  width: min(780px, 72%);
+  min-height: 680px;
+  margin: 30px auto 80px;
+  padding: 70px 82px;
+  color: #343c3a;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(41, 56, 54, 0.13);
+}
+
+.doc-kicker { margin: 0 0 18px; color: #2c806e; font-size: 12px; font-weight: 700; }
+.document-page h1 { margin: 0; font-size: 34px; line-height: 1.35; font-weight: 700; }
+.doc-lead { margin: 22px 0 44px; color: #62706d; font-size: 17px; line-height: 1.8; }
+.document-page h2 { margin: 0 0 14px; font-size: 21px; }
+.document-page > p:not(.doc-kicker):not(.doc-lead) { font-size: 15px; line-height: 2; }
+.doc-lines { display: grid; gap: 12px; margin-top: 34px; }
+.doc-lines i { height: 8px; background: #e8ecea; }
+.doc-lines i:nth-child(2) { width: 84%; }
+.doc-lines i:nth-child(4) { width: 92%; }
+.doc-lines i:nth-child(5) { width: 66%; }
+
+#farmFrame {
+  position: absolute;
+  z-index: 20;
+  left: 5%;
+  width: 90%;
+  bottom: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.taskbar {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  background: rgba(235, 243, 241, 0.96);
+  border-top: 1px solid #bac9c6;
+}
+
+.start-mark { display: grid; grid-template-columns: 7px 7px; gap: 2px; width: 22px; }
+.start-mark i { width: 7px; height: 7px; background: #397a70; }
+.task-search { width: 170px; height: 28px; padding: 5px 14px; color: #6b7774; background: #fff; border: 1px solid #bdcbc8; border-radius: 2px; font-size: 12px; }
+.task-app { width: 26px; height: 26px; background: #e2bd62; border: 3px solid #806a42; }
+.task-app--doc { background: #2c806e; border-color: #d8eeea; }
+.task-app--browser { border-radius: 50%; background: #5ca6c4; border-color: #f0cf59; }
+.taskbar time { margin-left: auto; color: #45514e; font-size: 10px; line-height: 1.25; text-align: right; }
+
+body[data-state="water"] .office-window { bottom: 23%; }
+

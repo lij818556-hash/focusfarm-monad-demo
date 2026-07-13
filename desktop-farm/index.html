@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus Farm</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="farm" class="farm" data-state="idle" aria-label="桌面底部专注农场">
+      <div class="farm__base" aria-hidden="true"></div>
+      <div class="farm__grass" aria-hidden="true"></div>
+      <div class="farm__path" aria-hidden="true"></div>
+      <div class="fence" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="weather-layer" aria-hidden="true">
+        <i class="weather-sun"></i>
+        <i class="weather-cloud"></i>
+        <i class="weather-rain"></i>
+        <i class="weather-wind"></i>
+      </div>
+
+      <section class="plots" aria-label="三块连续农田">
+        <button class="plot plot--tomato stage-2" data-plot="tomato" data-interactive type="button" aria-label="小番茄，幼苗">
+          <span class="furrows" aria-hidden="true"></span>
+          <span class="crop crop--a" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--b" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--c" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="plot-name">小番茄</span>
+        </button>
+
+        <button class="plot plot--carrot stage-3" data-plot="carrot" data-interactive type="button" aria-label="胡萝卜，开花">
+          <span class="furrows" aria-hidden="true"></span>
+          <span class="crop crop--a" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--b" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--c" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="plot-name">胡萝卜</span>
+        </button>
+
+        <button class="plot plot--sunflower stage-4" data-plot="sunflower" data-interactive type="button" aria-label="向日葵，成熟">
+          <span class="furrows" aria-hidden="true"></span>
+          <span class="crop crop--a" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--b" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="crop crop--c" aria-hidden="true"><i class="stem"></i><i class="leaf leaf--l"></i><i class="leaf leaf--r"></i><i class="fruit fruit--a"></i><i class="fruit fruit--b"></i></span>
+          <span class="plot-name">向日葵</span>
+        </button>
+      </section>
+
+      <div class="water-drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <button id="pet" class="pet" data-interactive type="button" aria-label="小兔农夫，点击查看农场事件">
+        <span class="pet__ear pet__ear--l"></span>
+        <span class="pet__ear pet__ear--r"></span>
+        <span class="pet__body"></span>
+        <span class="pet__face"><i class="eye eye--l"></i><i class="eye eye--r"></i><i class="nose"></i><i class="cheek cheek--l"></i><i class="cheek cheek--r"></i></span>
+        <span class="pet__feet"><i></i><i></i></span>
+        <span class="watering-can" aria-hidden="true"><i></i></span>
+        <span class="seed-bag" aria-hidden="true"><i></i></span>
+      </button>
+
+      <section id="eventBubble" class="event-bubble" data-interactive aria-live="polite">
+        <p id="eventText">小番茄有点渴啦</p>
+        <button id="eventAction" class="event-action" type="button">一起浇水</button>
+      </section>
+
+      <div class="harvest-basket" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <section class="chain-ready" aria-label="收获上链准备状态">
+        <span class="chain-ready__meta"><i class="wallet-mark" aria-hidden="true"></i>Monad Testnet · 钱包未连接</span>
+        <button id="harvestAction" class="harvest-action" data-interactive type="button">收获并上链</button>
+      </section>
+
+      <section class="status" data-interactive aria-label="专注状态">
+        <span id="timerText" class="status__timer">专注中 18:42</span>
+        <span id="cropText" class="status__crop">小番茄 · 幼苗</span>
+        <button id="pauseButton" class="status__button" type="button">暂停</button>
+        <button id="manageButton" class="hut-button" type="button" aria-label="打开农场管理" title="农场管理">
+          <span class="hut" aria-hidden="true"><i class="hut__roof"></i><i class="hut__door"></i><i class="hut__window"></i></span>
+        </button>
+      </section>
+
+      <aside id="manager" class="manager" data-interactive aria-label="农场管理面板">
+        <div class="manager__header"><strong>今天的农场</strong><button id="closeManager" type="button" aria-label="关闭">×</button></div>
+        <nav class="manager__tabs" aria-label="管理视图">
+          <button class="active" data-manager-tab="farm" type="button">农场</button>
+          <button data-manager-tab="focus" type="button">专注</button>
+          <button data-manager-tab="settings" type="button">设置</button>
+        </nav>
+
+        <section class="manager__panel active" data-manager-panel="farm">
+          <p id="managerSummary">小兔正在熟悉这片田地。</p>
+          <div class="manager__stats" aria-label="成长统计">
+            <span>等级 <b id="petLevel">1</b></span>
+            <span>经验 <b id="petXp">0/20</b></span>
+            <span>收获 <b id="harvestCount">0</b></span>
+            <span>带回 <b id="stealCount">0</b></span>
+          </div>
+          <div class="manager__inventory" aria-label="本地仓库">
+            <span>番茄 <b id="tomatoCount">0</b></span>
+            <span>胡萝卜 <b id="carrotCount">0</b></span>
+            <span>葵花籽 <b id="sunflowerCount">0</b></span>
+          </div>
+          <div class="manager__farm-actions">
+            <button id="harvestReadyButton" type="button">收获成熟作物</button>
+            <button id="visitButton" type="button">去邻居田看看</button>
+          </div>
+        </section>
+
+        <section class="manager__panel" data-manager-panel="focus">
+          <p class="manager__focus-line">本轮 <b id="focusRemaining">25:00</b> · 今日完成 <b id="focusCompleted">0</b> 次</p>
+          <label class="manager__field">专注时长
+            <select id="focusPreset">
+              <option value="25">25 分钟</option>
+              <option value="45">45 分钟</option>
+              <option value="60">60 分钟</option>
+              <option value="1">1 分钟演示</option>
+            </select>
+          </label>
+          <div class="manager__focus-actions">
+            <button id="focusStartButton" type="button">开始</button>
+            <button id="focusPauseButton" type="button">暂停</button>
+            <button id="focusResetButton" type="button">重置本轮</button>
+          </div>
+          <p class="manager__hint">完成一轮后，三块田成长并获得宠物经验。</p>
+        </section>
+
+        <section class="manager__panel" data-manager-panel="settings">
+          <label class="manager__field">天气城市
+            <input id="cityInput" type="text" maxlength="48" value="Shanghai" autocomplete="off" />
+          </label>
+          <div class="manager__weather-row">
+            <span id="weatherSummary">尚未获取实时天气</span>
+            <button id="refreshWeatherButton" type="button">更新天气</button>
+          </div>
+          <label class="manager__check"><input id="autoLaunch" type="checkbox" /> 登录 Windows 后自动启动</label>
+          <button id="resetDataButton" class="manager__danger" type="button">重置本地存档</button>
+        </section>
+
+        <div class="manager__footer">
+          <label class="manager__motion"><input id="reduceMotion" type="checkbox" /> 减少动画</label>
+          <button id="exitButton" class="manager__exit" type="button">退出农场</button>
+        </div>
+      </aside>
+    </main>
+    <script src="./ethers.min.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

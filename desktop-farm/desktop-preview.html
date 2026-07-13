@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Focus Farm Desktop Preview</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main class="desktop" aria-label="1920 x 1080 桌面预览">
+      <div class="desktop-icons" aria-hidden="true">
+        <span><i class="icon-folder"></i>项目资料</span>
+        <span><i class="icon-doc"></i>周报草稿</span>
+      </div>
+
+      <section class="office-window" aria-label="正在使用的文档软件">
+        <header class="office-titlebar">
+          <div class="office-app-mark"></div>
+          <strong>Week 1 Demo 产品说明.docx</strong>
+          <div class="window-actions"><i></i><i></i><i></i></div>
+        </header>
+        <nav class="office-ribbon">
+          <span>文件</span><span class="active">开始</span><span>插入</span><span>设计</span><span>布局</span><span>审阅</span>
+        </nav>
+        <div class="office-body">
+          <aside class="office-outline">
+            <strong>导航</strong>
+            <span>产品定位</span><span>核心体验</span><span>视觉验收</span><span>Week 2 方向</span>
+          </aside>
+          <article class="document-page">
+            <p class="doc-kicker">WEEK 1 · MINI DEMO 0</p>
+            <h1>Focus Farm 桌面专注农场</h1>
+            <p class="doc-lead">让一块真正停留在桌面底部的小农场，在办公过程中安静生长。</p>
+            <h2>核心体验</h2>
+            <p>小农夫会自己照料作物，并在天气、专注和休息事件中给出轻量反馈。用户不需要离开当前文档，也不需要进入完整游戏页面。</p>
+            <div class="doc-lines"><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </section>
+
+      <iframe id="farmFrame" title="Focus Farm 透明桌面覆盖层"></iframe>
+
+      <footer class="taskbar" aria-hidden="true">
+        <div class="start-mark"><i></i><i></i><i></i><i></i></div>
+        <div class="task-search">搜索</div>
+        <div class="task-app"></div><div class="task-app task-app--doc"></div><div class="task-app task-app--browser"></div>
+        <time>19:42<br />2026/7/11</time>
+      </footer>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const state = ["idle", "water", "harvest"].includes(params.get("state")) ? params.get("state") : "idle";
+      const heights = { idle: 152, water: 236, harvest: 168 };
+      const frame = document.querySelector("#farmFrame");
+      frame.src = `./index.html?preview=1&state=${state}`;
+      frame.style.height = `${heights[state]}px`;
+      document.body.dataset.state = state;
+    </script>
+  </body>
+</html>
